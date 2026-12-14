@@ -1,0 +1,23 @@
+{
+  "name": "6 层住宅楼主体结构",
+  "description": "某 6 层住宅楼主体结构施工的示例网络计划（教学样例，数据为虚构）",
+  "unit": "天",
+  "activities": [
+    {"id": "A", "name": "施工准备", "duration": 2, "deps": []},
+    {"id": "B", "name": "土方开挖", "duration": 4, "deps": ["A"]},
+    {"id": "C", "name": "垫层施工", "duration": 2, "deps": ["B"]},
+    {"id": "D", "name": "基础钢筋绑扎", "duration": 3, "deps": ["C"]},
+    {"id": "E", "name": "基础模板安装", "duration": 2, "deps": ["C"]},
+    {"id": "F", "name": "基础混凝土浇筑", "duration": 2, "deps": ["D", "E"]},
+    {"id": "G", "name": "基础防水", "duration": 2, "deps": ["F"]},
+    {"id": "H", "name": "土方回填", "duration": 2, "deps": ["G"]},
+    {"id": "I", "name": "一层主体结构", "duration": 5, "deps": ["H"]},
+    {"id": "J", "name": "二层主体结构", "duration": 5, "deps": ["I"]},
+    {"id": "K", "name": "三层主体结构", "duration": 5, "deps": ["J"]},
+    {"id": "L", "name": "砌体工程", "duration": 6, "deps": ["J"]},
+    {"id": "M", "name": "屋面工程", "duration": 4, "deps": ["K"]},
+    {"id": "N", "name": "内墙抹灰", "duration": 5, "deps": ["L", "M"]},
+    {"id": "O", "name": "门窗安装", "duration": 3, "deps": ["N"]},
+    {"id": "P", "name": "竣工清理与验收", "duration": 2, "deps": ["O"]}
+  ]
+}

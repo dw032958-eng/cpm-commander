@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>工期指挥官 CPM Commander — 工程管理学生的 AI 沙盘</title>
+  <meta name="description" content="工期指挥官 CPM Commander：零依赖的 CPM / 挣值 EVM / PERT 风险离线沙盘。改工期、放延误怪兽、看关键线路怎么变。">
+  <meta name="theme-color" content="#05090f">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="?view=cpm" aria-label="工期指挥官 CPM Commander 首页">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges">
+          <rect x="2" y="6" width="4" height="20" fill="#2ff3ff"/>
+          <rect x="6" y="6" width="18" height="4" fill="#c6ff4a"/>
+          <rect x="22" y="10" width="4" height="8" fill="#c6ff4a"/>
+          <rect x="14" y="14" width="8" height="4" fill="#ff6a3d"/>
+          <rect x="12" y="18" width="4" height="8" fill="#ff6a3d"/>
+          <rect x="6" y="24" width="14" height="2" fill="#2ff3ff" opacity=".6"/>
+        </svg>
+        <span class="brand-text">工期指挥官<small>CPM COMMANDER</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="功能模块">
+        <button class="nav-btn" type="button" data-view="project"><span class="nav-num">01</span>项目</button>
+        <button class="nav-btn" type="button" data-view="cpm"><span class="nav-num">02</span>CPM</button>
+        <button class="nav-btn" type="button" data-view="evm"><span class="nav-num">03</span>EVM</button>
+        <button class="nav-btn" type="button" data-view="pert"><span class="nav-num">04</span>PERT</button>
+        <button class="nav-btn" type="button" data-view="learn"><span class="nav-num">05</span>考点卡</button>
+      </nav>
+      <div class="topbar-status" title="所有计算在浏览器本地完成">
+        <span class="status-dot"></span>
+        <span class="status-text">OFFLINE READY</span>
+        <span class="status-ver mono">v1.0.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-arrow">▸</span> ENGINEERING MANAGEMENT ARCADE <span class="eyebrow-sep">//</span> 工程管理学生的 AI 沙盘</p>
+          <h1 class="hero-title">
+            <span class="title-cn">工期指挥官</span>
+            <span class="title-en">CPM <em>COMMANDER</em></span>
+          </h1>
+          <p class="hero-lead">把网络计划、挣值分析和 PERT 风险装进一台离线街机：<strong>改一条工期，看关键线路怎么炸</strong>。再放一只“延误怪兽”进场，亲眼看时差被一口口吃掉。</p>
+          <div class="hero-actions">
+            <button class="btn primary lg" type="button" data-goto="cpm">进入 CPM 控制台 <span class="btn-arrow">→</span></button>
+            <button class="btn ghost lg" type="button" data-goto="pert">试试 PERT 风险沙盘</button>
+          </div>
+          <div class="hero-chips">
+            <span class="chip">v1.0.0</span>
+            <span class="chip">零依赖引擎</span>
+            <span class="chip">100% 离线</span>
+            <span class="chip">CPM · EVM · PERT</span>
+          </div>
+          <ol class="howto" aria-label="怎么玩">
+            <li><span class="howto-n mono">01</span><span><b>挑一份样例</b><small>住宅楼 / 精装修 / 实训楼 PERT</small></span></li>
+            <li><span class="howto-n mono">02</span><span><b>动手改一改</b><small>拖工期、加延误、改挣值</small></span></li>
+            <li><span class="howto-n mono">03</span><span><b>看结果怎么变</b><small>关键线路 / 时差 / 概率</small></span></li>
+          </ol>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="monitor">
+            <div class="monitor-bar">
+              <span class="mon-dot"></span><span class="mon-dot"></span><span class="mon-dot"></span>
+              <span class="mon-title mono">CRT-03 // SCHEDULE MONITOR</span>
+              <span class="mon-rec mono"><i></i>LIVE</span>
+            </div>
+            <div class="monitor-screen">
+              <svg class="mini-gantt" viewBox="0 0 520 264" role="img" aria-label="住宅楼样例甘特图示意">
+                <defs>
+                  <linearGradient id="heroLime" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#9dff2e"/><stop offset="1" stop-color="#e6ff7a"/>
+                  </linearGradient>
+                  <linearGradient id="heroCyan" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#16b8d8"/><stop offset="1" stop-color="#36f3ff"/>
+                  </linearGradient>
+                  <linearGradient id="heroFade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#05090f" stop-opacity="0"/><stop offset="1" stop-color="#05090f" stop-opacity=".9"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(125,225,255,.10)" stroke-width="1">
+                  <line x1="70" y1="8" x2="70" y2="236"/><line x1="161" y1="8" x2="161" y2="236"/>
+                  <line x1="252" y1="8" x2="252" y2="236"/><line x1="343" y1="8" x2="343" y2="236"/>
+                  <line x1="434" y1="8" x2="434" y2="236"/>
+                </g>
+                <g font-family="ui-monospace,Consolas,monospace" font-size="10" fill="#5f8298">
+                  <text x="70" y="252" text-anchor="middle">0</text><text x="161" y="252" text-anchor="middle">10</text>
+                  <text x="252" y="252" text-anchor="middle">20</text><text x="343" y="252" text-anchor="middle">30</text>
+                  <text x="434" y="252" text-anchor="middle">40</text><text x="484" y="252" text-anchor="middle">46d</text>
+                </g>
+                <g font-family="Smiley Sans,ui-monospace,monospace" font-size="13" fill="#dff6ff">
+                  <text x="14" y="32">A</text><text x="14" y="59">B</text><text x="14" y="86">C</text>
+                  <text x="14" y="113">D</text><text x="14" y="140">E</text><text x="14" y="167">F</text>
+                  <text x="14" y="194">G</text><text x="14" y="221">I</text>
+                </g>
+                <g>
+                  <rect x="70" y="20" width="28" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="98" y="47" width="50" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="148" y="74" width="28" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="176" y="101" width="38" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="176" y="128" width="28" height="13" rx="2" fill="url(#heroCyan)" opacity=".9"/>
+                  <rect x="214" y="155" width="24" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="256" y="182" width="48" height="13" rx="2" fill="url(#heroLime)"/>
+                  <rect x="304" y="209" width="56" height="13" rx="2" fill="url(#heroLime)"/>
+                </g>
+                <g stroke="#ff8a5c" stroke-width="2" stroke-dasharray="4 3" opacity=".8" fill="none">
+                  <line x1="204" y1="139" x2="244" y2="139"/>
+                  <line x1="176" y1="139" x2="176" y2="146"/>
+                  <line x1="244" y1="139" x2="244" y2="146"/>
+                </g>
+                <g>
+                  <circle cx="408" cy="215" r="4" fill="#ff6a3d"/>
+                  <circle cx="408" cy="215" r="9" fill="none" stroke="#ff6a3d" stroke-opacity=".4"/>
+                </g>
+                <rect x="330" y="0" width="190" height="264" fill="url(#heroFade)"/>
+              </svg>
+
+              <div class="monster-wrap">
+                <div class="monster-bubble">T +3d，真香！</div>
+                <svg class="pixel-monster" viewBox="0 0 96 96" shape-rendering="crispEdges" role="img" aria-label="像素延误怪兽">
+                  <rect x="24" y="8" width="8" height="8" fill="#c6ff4a"/>
+                  <rect x="16" y="16" width="8" height="8" fill="#c6ff4a"/>
+                  <rect x="64" y="8" width="8" height="8" fill="#c6ff4a"/>
+                  <rect x="72" y="16" width="8" height="8" fill="#c6ff4a"/>
+                  <rect x="24" y="16" width="16" height="8" fill="#ff6a3d"/>
+                  <rect x="56" y="16" width="16" height="8" fill="#ff6a3d"/>
+                  <rect x="16" y="24" width="64" height="48" fill="#ff6a3d"/>
+                  <rect x="8" y="40" width="8" height="16" fill="#e8542a"/>
+                  <rect x="80" y="40" width="8" height="16" fill="#e8542a"/>
+                  <rect x="24" y="72" width="16" height="8" fill="#e8542a"/>
+                  <rect x="56" y="72" width="16" height="8" fill="#e8542a"/>
+                  <rect x="24" y="56" width="48" height="16" fill="#ff9a6c"/>
+                  <rect x="28" y="32" width="14" height="14" fill="#f2ffe0"/>
+                  <rect x="54" y="32" width="14" height="14" fill="#f2ffe0"/>
+                  <rect x="34" y="37" width="7" height="9" fill="#071018"/>
+                  <rect x="56" y="37" width="7" height="9" fill="#071018"/>
+                  <rect x="30" y="54" width="36" height="9" fill="#180b06"/>
+                  <rect x="34" y="54" width="6" height="5" fill="#fff6e8"/>
+                  <rect x="45" y="54" width="6" height="5" fill="#fff6e8"/>
+                  <rect x="56" y="54" width="6" height="5" fill="#fff6e8"/>
+                  <rect x="86" y="28" width="6" height="6" fill="#ff6a3d"/>
+                </svg>
+              </div>
+              <div class="screen-scan" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="float-tag tag-a"><span class="mono">T = 46</span> 天</div>
+          <div class="float-tag tag-b"><i class="dot-lime"></i>关键线路 · 14 节点</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROJECT VIEW ============================ -->
+    <section class="view" id="view-project" hidden>
+      <div class="container">
+        <div class="view-head">
+          <div>
+            <p class="kicker">01 / PROJECT DECK</p>
+            <h2>项目档案 · 活动网络</h2>
+            <p class="view-desc">挑一份教学样例，或者直接在表里改工期、改名字、拖依赖。所有改动本地实时重算，校验不过会当场报中文错误。</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn" type="button" id="btnExportJson">导出 JSON</button>
+            <button class="btn ghost" type="button" id="btnResetSample">重置样例</button>
+          </div>
+        </div>
+
+        <div class="sample-grid" id="sampleGrid"></div>
+
+        <details class="card import-card" id="importPanel">
+          <summary>导入 JSON <span class="mono">/ paste · upload</span></summary>
+          <div class="import-body">
+            <p class="hint">粘贴项目 JSON（含 <code>name</code>、<code>activities</code>，每个活动有 <code>id</code>、<code>name</code>、<code>duration</code>、<code>deps</code>；可选 PERT 字段）。导入会先跑一遍引擎校验，通过才替换当前项目。</p>
+            <div class="import-controls">
+              <label class="btn sm ghost file-btn">选择 .json 文件<input type="file" id="fileInput" accept=".json,application/json" hidden></label>
+              <button class="btn primary sm" type="button" id="btnImportApply">校验并导入</button>
+            </div>
+            <textarea id="importText" class="code-area" rows="9" spellcheck="false" placeholder='{"name":"我的小项目","unit":"天","activities":[{"id":"A","name":"开工","duration":3,"deps":[]}]}'></textarea>
+            <div class="alert error" id="importError" hidden></div>
+          </div>
+        </details>
+
+        <div class="card table-card">
+          <div class="card-head">
+            <div>
+              <h3>活动清单 <span class="en">ACTIVITY LEDGER</span></h3>
+              <p class="card-sub">依赖格式 <code>A:FS:0,B:SS:3</code>：活动 id、关系类型（FS / SS / FF / SF）、搭接天数，后两项可省略。</p>
+            </div>
+            <div class="row-gap">
+              <span class="badge" id="projectMetaBadge">LIVE</span>
+              <button class="btn primary sm" type="button" id="btnAddActivity">+ 新增活动</button>
+            </div>
+          </div>
+
+          <div class="project-meta-row">
+            <label class="field grow"><span>项目名称</span><input type="text" id="projectNameInput" autocomplete="off"></label>
+            <label class="field unit-field"><span>单位</span><input type="text" id="projectUnitInput" autocomplete="off"></label>
+            <div class="project-live" id="projectLiveInfo"></div>
+          </div>
+
+          <div class="alert error" id="projectError" hidden></div>
+
+          <div class="table-scroll">
+            <table class="edit-table" id="activityTable">
+              <thead>
+                <tr>
+                  <th class="col-idx">#</th>
+                  <th class="col-id">活动 ID</th>
+                  <th class="col-name">活动名称</th>
+                  <th class="col-dur">工期（天）</th>
+                  <th class="col-deps">紧前依赖（id:类型:lag）</th>
+                  <th class="col-del"><span class="sr-only">删除</span></th>
+                </tr>
+              </thead>
+              <tbody id="activityTbody"></tbody>
+            </table>
+          </div>
+          <p class="hint">改 ID 会自动迁移依赖里的引用；删除活动会同时移除别人对它的依赖。表格里的工期必须是非负数字。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CPM VIEW ============================ -->
+    <section class="view" id="view-cpm" hidden>
+      <div class="container">
+        <div class="view-head">
+          <div>
+            <p class="kicker">02 / CRITICAL PATH MACHINE</p>
+            <h2>CPM 控制台</h2>
+            <p class="view-desc">正推、逆推、总时差、自由时差一次算清。总时差 TF≈0 的关键活动荧光绿高亮；0 &lt; TF ≤ 2 的“临界活动”标黄预警。</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn primary" type="button" id="btnExportMd">导出 Markdown</button>
+            <button class="btn" type="button" id="btnCopyPath">复制关键线路</button>
+            <button class="btn ghost" type="button" data-goto="project">编辑项目</button>
+          </div>
+        </div>
+
+        <div class="alert error" id="cpmError" hidden></div>
+
+        <div id="cpmBody">
+          <div class="kpi-grid" id="cpmKpis"></div>
+          <div class="card chain-card" id="cpmChainCard"></div>
+
+          <div class="card gantt-card">
+            <div class="card-head">
+              <div>
+                <h3>双时标甘特图 <span class="en">GANTT // EARLY vs LATE</span></h3>
+                <p class="card-sub">实心条 = 最早计划 ES→EF · 虚线橙条 = 最迟计划 LS→LF · 荧光绿 = 关键活动。悬浮看数值，点击锁定活动。</p>
+              </div>
+              <div class="legend">
+                <span class="lg"><i class="sw critical"></i>关键</span>
+                <span class="lg"><i class="sw normal"></i>非关键</span>
+                <span class="lg"><i class="sw float"></i>最迟窗口</span>
+              </div>
+            </div>
+            <div class="gantt-scroll" id="ganttScroll"><div id="ganttWrap"></div></div>
+            <div class="gantt-foot" id="ganttSelection"></div>
+          </div>
+
+          <div class="cpm-lower">
+            <div class="card detail-card">
+              <div class="card-head">
+                <div>
+                  <h3>时间参数明细 <span class="en">TIMES TABLE</span></h3>
+                  <p class="card-sub">点击表头排序 · 点击行选中活动</p>
+                </div>
+                <div class="mini-legend"><span class="dot-lime"></span>关键 <span class="dot-yellow"></span>临界 <span class="dot-orange"></span>有时差</div>
+              </div>
+              <div class="table-scroll table-tall">
+                <table class="data-table" id="detailTable">
+                  <thead id="detailHead"></thead>
+                  <tbody id="detailBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card monster-card">
+              <div class="card-head">
+                <div>
+                  <h3>延误怪兽 · WHAT-IF <span class="en">DELAY MONSTER</span></h3>
+                  <p class="card-sub">给任意活动“加餐” 0~10 天，看它是被时差吸收，还是直接顶爆总工期。</p>
+                </div>
+                <svg class="mini-monster" viewBox="0 0 48 48" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="12" y="4" width="4" height="4" fill="#c6ff4a"/><rect x="32" y="4" width="4" height="4" fill="#c6ff4a"/>
+                  <rect x="8" y="8" width="32" height="28" fill="#ff6a3d"/>
+                  <rect x="12" y="16" width="8" height="8" fill="#f2ffe0"/><rect x="28" y="16" width="8" height="8" fill="#f2ffe0"/>
+                  <rect x="16" y="18" width="4" height="5" fill="#071018"/><rect x="30" y="18" width="4" height="5" fill="#071018"/>
+                  <rect x="16" y="28" width="16" height="4" fill="#180b06"/>
+                  <rect x="18" y="28" width="3" height="3" fill="#fff6e8"/><rect x="24" y="28" width="3" height="3" fill="#fff6e8"/>
+                  <rect x="4" y="14" width="4" height="10" fill="#e8542a"/><rect x="40" y="14" width="4" height="10" fill="#e8542a"/>
+                  <rect x="12" y="36" width="8" height="4" fill="#e8542a"/><rect x="28" y="36" width="8" height="4" fill="#e8542a"/>
+                </svg>
+              </div>
+              <div class="preset-row" id="delayPresets"></div>
+              <div class="delay-results" id="delayResults"></div>
+              <div class="delay-controls" id="delayControls"></div>
+              <div class="row-between delay-foot">
+                <button class="btn sm ghost" type="button" id="btnDelayReset">重置延误</button>
+                <span class="hint inline">TF = 0 的活动加 1 天，总工期就 +1 天</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ EVM VIEW ============================ -->
+    <section class="view" id="view-evm" hidden>
+      <div class="container">
+        <div class="view-head">
+          <div>
+            <p class="kicker">03 / EARNED VALUE ANALYZER</p>
+            <h2>EVM 挣值分析</h2>
+            <p class="view-desc">PV、EV、AC 三条 S 曲线摆在一起：钱花超了没有？活干慢了没有？按现在的效率，完工还要烧多少？</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn ghost" type="button" data-goto="learn">看不懂指标？翻考点卡</button>
+          </div>
+        </div>
+
+        <div class="evm-presets" id="evmPresets"></div>
+        <div class="alert error" id="evmError" hidden></div>
+
+        <div id="evmBody">
+          <div class="kpi-grid kpi-4" id="evmKpisA"></div>
+          <div class="kpi-grid kpi-4" id="evmKpisB"></div>
+
+          <div class="evm-mid">
+            <div class="evm-main">
+              <div class="card chart-card">
+                <div class="card-head">
+                  <div>
+                    <h3>S 曲线 · PV / EV / AC <span class="en">EARNED VALUE CURVE</span></h3>
+                    <p class="card-sub" id="evmChartSub"></p>
+                  </div>
+                  <div class="legend">
+                    <span class="lg"><i class="sw pv"></i>PV 计划价值</span>
+                    <span class="lg"><i class="sw ev"></i>EV 挣值</span>
+                    <span class="lg"><i class="sw ac"></i>AC 实际成本</span>
+                  </div>
+                </div>
+                <div class="evm-chart-wrap" id="evmChart"></div>
+                <div class="chart-note">悬停 / 移动鼠标查看每一期的 PV、EV、AC、CV、SV、CPI、SPI。</div>
+              </div>
+
+              <div id="evmKpisC"></div>
+
+              <div class="card evm-table-card">
+                <div class="card-head">
+                  <div>
+                    <h3>分期明细 <span class="en">PERIOD LEDGER</span></h3>
+                    <p class="card-sub">累计口径。最新一期高亮；CPI / SPI 在分母为 0 时显示“—”。</p>
+                  </div>
+                </div>
+                <div class="table-scroll">
+                  <table class="data-table" id="evmTable">
+                    <thead id="evmTableHead"></thead>
+                    <tbody id="evmTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <aside class="evm-side">
+              <div class="card editor-card">
+                <div class="card-head">
+                  <div>
+                    <h3>数据编辑台 <span class="en">LIVE EDIT</span></h3>
+                    <p class="card-sub">改当前期 PV / EV / AC 或 BAC，图表与结论即时刷新。</p>
+                  </div>
+                </div>
+                <div id="evmEditor"></div>
+              </div>
+
+              <div class="card verdict-card" id="evmVerdict"></div>
+              <div class="card formula-card" id="evmFormulas"></div>
+
+              <details class="card fold-card">
+                <summary>导入 EVM JSON <span class="mono">/ import</span></summary>
+                <div class="fold-body">
+                  <p class="hint">形如 <code>{"name":"...","currency":"万元","bac":1200,"periods":[{"label":"第1月","pv":60,"ev":55,"ac":65}]}</code>。</p>
+                  <div class="import-controls">
+                    <label class="btn sm ghost file-btn">选择 .json 文件<input type="file" id="evmFileInput" accept=".json,application/json" hidden></label>
+                    <button class="btn primary sm" type="button" id="btnEvmImportApply">校验并导入</button>
+                  </div>
+                  <textarea id="evmImportText" class="code-area" rows="7" spellcheck="false" placeholder='{"name":"我的挣值样例","currency":"万元","bac":100,"periods":[{"label":"第1月","pv":20,"ev":18,"ac":25}]}'></textarea>
+                  <div class="alert error" id="evmImportError" hidden></div>
+                </div>
+              </details>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PERT VIEW ============================ -->
+    <section class="view" id="view-pert" hidden>
+      <div class="container">
+        <div class="view-head">
+          <div>
+            <p class="kicker">04 / PERT RISK SIMULATOR</p>
+            <h2>PERT 风险沙盘</h2>
+            <p class="view-desc">三点估计 te = (o + 4m + p) / 6。把关键线路上的方差加起来开方，再问一句：在截止工期前完工的概率有多大？</p>
+          </div>
+          <div class="view-actions">
+            <button class="btn primary" type="button" id="btnLoadPertSample">加载实训楼 PERT 样例</button>
+            <button class="btn ghost" type="button" data-goto="project">查看项目活动</button>
+          </div>
+        </div>
+
+        <div class="alert warn" id="pertNotice" hidden></div>
+        <div class="alert error" id="pertError" hidden></div>
+
+        <div id="pertBody">
+          <div class="pert-top">
+            <div class="card gauge-card" id="pertGaugeCard"></div>
+            <div class="card pert-summary-card" id="pertSummaryCard"></div>
+          </div>
+
+          <div class="card pert-table-card">
+            <div class="card-head">
+              <div>
+                <h3>三时估计表 <span class="en">THREE-POINT ESTIMATES</span></h3>
+                <p class="card-sub">O 乐观 / M 最可能 / P 悲观可直接改，失焦即重算；方差 σ² = ((P − O)/6)²，TE = (O + 4M + P)/6。</p>
+              </div>
+              <div class="row-gap" id="pertTableActions"></div>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table pert-table" id="pertTable">
+                <thead>
+                  <tr>
+                    <th>活动</th><th>确定工期</th><th>O 乐观</th><th>M 最可能</th><th>P 悲观</th>
+                    <th>TE</th><th>方差 σ²</th><th>ES</th><th>EF</th><th>TF</th><th>状态</th>
+                  </tr>
+                </thead>
+                <tbody id="pertBodyTbody"></tbody>
+              </table>
+            </div>
+            <p class="hint">没有三点估计的活动按确定工期处理（方差 0）；若 O / P 只填了其中一个会报校验错误。教学假设值可随时在表里改成你的真实估计。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ LEARN VIEW ============================ -->
+    <section class="view" id="view-learn" hidden>
+      <div class="container">
+        <div class="view-head">
+          <div>
+            <p class="kicker">05 / FIELD NOTES</p>
+            <h2>考点卡 · 考前夜宵</h2>
+            <p class="view-desc">十张能翻面的工程管理“小抄”：正面是梗和直觉，背面是公式、坑点和人话解释。点一下翻面。</p>
+          </div>
+          <div class="view-actions">
+            <span class="badge lime">10 张卡片 + 5 题小测</span>
+          </div>
+        </div>
+
+        <div class="card-grid" id="learnCards"></div>
+
+        <div class="card quiz-card" id="quizCard">
+          <div class="card-head">
+            <div>
+              <h3>考考你 · 5 连击 <span class="en">QUICK QUIZ</span></h3>
+              <p class="card-sub">点选项即时判分，答错也给解释。别慌，这是开卷。</p>
+            </div>
+            <div class="quiz-score mono" id="quizScore">答对 0 / 5</div>
+          </div>
+          <div id="quizList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">工期指挥官 <small>CPM COMMANDER</small></span>
+        <p>给工程管理学生和土木人的离线沙盘 · 浏览器本地计算，数据不上传。</p>
+      </div>
+      <div class="footer-meta">
+        <span><b class="mono">MIT</b> License</span>
+        <span>引擎 <b class="mono">cpm-engine v1.0.0</b></span>
+        <span>标题字体 得意黑 Smiley Sans（OFL 1.1）</span>
+        <span>样例数据均为教学虚构</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="tip" class="tip" role="tooltip" aria-hidden="true"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">工期指挥官需要启用 JavaScript 才能在本机完成计算。</div></noscript>
+
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

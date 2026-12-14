@@ -1,0 +1,15 @@
+{
+  "name": "精装修工程（含 SS 搭接）",
+  "description": "展示 SS 开始-开始搭接关系的精装修示例网络计划（教学样例，数据为虚构）",
+  "unit": "天",
+  "activities": [
+    {"id": "A", "name": "测量放线", "duration": 1, "deps": []},
+    {"id": "B", "name": "水电管线预埋", "duration": 6, "deps": ["A"]},
+    {"id": "C", "name": "吊顶龙骨", "duration": 5, "deps": [{"id": "B", "type": "SS", "lag": 3}]},
+    {"id": "D", "name": "墙面基层处理", "duration": 5, "deps": ["B"]},
+    {"id": "E", "name": "吊顶面层", "duration": 4, "deps": ["C"]},
+    {"id": "F", "name": "墙面腻子与乳胶漆", "duration": 5, "deps": ["D"]},
+    {"id": "G", "name": "灯具与面板安装", "duration": 3, "deps": ["E", "F"]},
+    {"id": "H", "name": "开荒保洁与验收", "duration": 2, "deps": ["G"]}
+  ]
+}

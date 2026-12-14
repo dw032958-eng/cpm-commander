@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Engine tests
+        run: python -m unittest discover -s engine -p "test_*.py" -v
+      - name: MCP server tests
+        run: python -m unittest discover -s mcp -p "test_*.py" -v
+      - name: CLI smoke
+        run: |
+          python engine/cli.py samples
+          python engine/cli.py analyze examples/residential_tower.json > /dev/null
+          python engine/cli.py simulate examples/residential_tower.json --delay "B=3,D=2" > /dev/null
+          python engine/cli.py evm examples/evm_sample.json > /dev/null
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JS engine parity tests
+        run: |
+          if [ -f docs/js/engine.test.mjs ]; then node docs/js/engine.test.mjs; fi
+          if [ -f docs/js/engine.test.js ]; then node docs/js/engine.test.js; fi

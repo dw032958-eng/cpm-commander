@@ -1,0 +1,14 @@
+{
+  "name": "实训楼改造工程（PERT 三点估计样例）",
+  "description": "教学虚构数据：每项活动给出乐观/最可能/悲观工期，用于 PERT 风险分析",
+  "unit": "天",
+  "activities": [
+    {"id": "A", "name": "场地平整", "duration": 2, "deps": [], "optimistic": 1, "most_likely": 2, "pessimistic": 5},
+    {"id": "B", "name": "基础施工", "duration": 5, "deps": ["A"], "optimistic": 3, "most_likely": 5, "pessimistic": 9},
+    {"id": "C", "name": "主体结构", "duration": 12, "deps": ["B"], "optimistic": 8, "most_likely": 12, "pessimistic": 20},
+    {"id": "D", "name": "屋面工程", "duration": 3, "deps": ["C"], "optimistic": 2, "most_likely": 3, "pessimistic": 6},
+    {"id": "E", "name": "装饰装修", "duration": 9, "deps": ["C"], "optimistic": 6, "most_likely": 9, "pessimistic": 16},
+    {"id": "F", "name": "安装工程", "duration": 8, "deps": ["C"], "optimistic": 5, "most_likely": 8, "pessimistic": 14},
+    {"id": "G", "name": "竣工验收", "duration": 2, "deps": ["D", "E", "F"], "optimistic": 1, "most_likely": 2, "pessimistic": 4}
+  ]
+}
